@@ -11,12 +11,12 @@ namespace NMib::NCrashReport
 {
 	struct CDebugDatabase::CInternal : public NConcurrency::CActorInternal
 	{
-		CInternal(CDebugDatabase *_pThis, COptions const &_Options);
+		CInternal(DMibOwnActor CDebugDatabase *_pThis, COptions const &_Options);
 
 		NConcurrency::TCFuture<void> f_SetupDatabase();
 		NConcurrency::TCFuture<void> f_CleanupTemp();
 
-		CDebugDatabase *m_pThis = nullptr;
+		DMibOwnActor CDebugDatabase *m_pThis = nullptr;
 		COptions m_Options;
 		NConcurrency::TCActor<NDatabase::CDatabaseActor> m_Database;
 	};
